@@ -12,6 +12,8 @@ class CharactersModel {
     required this.images,
   });
 
+  Map<String, dynamic> toJson() => _$CharactersModelToJson(this);
+
   String get firstImage => images.isNotEmpty
       ? images.first
       : 'https://via.placeholder.com/150';

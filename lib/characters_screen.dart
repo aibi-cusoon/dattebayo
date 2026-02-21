@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dattebayo/characters/cubit/characters_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -23,7 +24,7 @@ class _CharactersScreenState extends State<CharactersScreen> {
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: NetworkImage(
+            image: CachedNetworkImageProvider(
               'https://i.pinimg.com/474x/f3/d3/b6/f3d3b6e68fc241067bba89144397e6fe.jpg',
             ),
             fit: BoxFit.cover,
@@ -33,11 +34,10 @@ class _CharactersScreenState extends State<CharactersScreen> {
           child: BlocBuilder<CharactersCubit, CharactersState>(
             bloc: cubit,
             builder: (context, state) {
-
-              if(state is Loading){
+              if (state is Loading) {
                 return Center(child: CircularProgressIndicator());
               }
-              if (state is Success){
+              if (state is Success) {
                 final list = state.list;
                 return GridView.builder(
                   padding: const EdgeInsets.all(10),
@@ -72,8 +72,8 @@ class _CharactersScreenState extends State<CharactersScreen> {
                           Expanded(
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(8),
-                              child: Image.network(
-                                item.images.isNotEmpty
+                              child: CachedNetworkImage(
+                                imageUrl: item.images.isNotEmpty
                                     ? item.images.first
                                     : 'https://via.placeholder.com/150',
                                 fit: BoxFit.cover,
@@ -87,7 +87,7 @@ class _CharactersScreenState extends State<CharactersScreen> {
                   },
                 );
               }
-              if (state is Error){
+              if (state is Error) {
                 return Text(state.message);
               }
               return Center(child: CircularProgressIndicator());
